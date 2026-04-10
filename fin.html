@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dravidian Language Processing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Intelligent Dravidian Language Processor</h1>
+        <textarea id="inputText" placeholder="Enter Dravidian or code-mixed text..."></textarea>
+        <select id="task">
+            <option value="translation">Translation</option>
+            <option value="sentiment">Sentiment Classification</option>
+        </select>
+        <button onclick="processText()">Process</button>
+        <div id="output"></div>
+    </div>
+    <script>
+    async function processText() {
+        const text = document.getElementById('inputText').value;
+        const task = document.getElementById('task').value;
+        const response = await fetch('http://127.0.0.1:5000/process', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text, task })
+        });
+        const result = await response.json();
+        document.getElementById('output').innerHTML =
+            `<b>Detected Language:</b> ${result.input_language}<br>` +
+            `<b>Script:</b> ${result.input_script}<br>` +
+            `<b>Code-mixed:</b> ${result.is_code_mixed}<br>` +
+            `<b>Output:</b> ${result.output}`;
+    }
+    </script>
+</body>
+</html>
